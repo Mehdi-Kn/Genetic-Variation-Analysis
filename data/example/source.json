@@ -1,0 +1,14 @@
+{
+  "type": "article",
+  "modules": "13",
+  "credit": "Gershberg et al. (2016)",
+  "doi": "10.3389/fpls.2016.00549",
+  "location": "Table 1",
+  "license": "CC BY",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4847172/",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4847172/fullTextXML",
+  "retrieved_utc": "2026-12-27",
+  "original_sha256": "196c30d2b78a6bd50fbaa6073b59657bdebcdf2a71284a09533edeaca9a5075d",
+  "file": "4847172.tsv",
+  "sha256": "a1fc4b5cab3224c935eec8ef1cbcb9cc0a4fb9161ad95b907a77cddac063524e"
+}

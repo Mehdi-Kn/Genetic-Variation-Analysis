@@ -1,5 +1,26 @@
 # Genetic Variation Analysis Using VCF and FASTA
 
+## What changes when larger groups receive more weight?
+
+This example uses published summary measurements for 181 Aleppo pine seedlings in 20 post-fire groups. Each point represents a group. Observed heterozygosity (Ho) measures how frequently different alleles were observed together. Expected heterozygosity (He) is derived from allele frequencies.
+
+![What changes when larger groups receive more weight?](results/figures/heterozygosity.png)
+
+**Read the figure.** Thirteen groups have Ho above He. The equal-group averages are 0.4330 and 0.4093. Weighting the displayed group estimates by sample size gives 0.433630 and 0.410906. Neither average reconstructs the pooled estimator from individual genotypes. A departure from equality does not establish selection.
+
+**Try it.** Find group 28 and compare its size with group 20. Which gets more weight under each rule? Why is 42b kept separate from 42?
+
+Run the example with base R 4.5 from the repository root. No network access is required.
+
+```bash
+Rscript --vanilla src/example.R
+Rscript --vanilla tests/example.R
+```
+
+[Example data](data/example/) · [Result table](results/tables/heterozygosity.tsv) · [Code](src/example.R) · [Checks](tests/example.R)
+
+The automated checks cover this example only. The original workflow below has separate dependencies and has not been run end to end.
+
 ## Project Overview
 
 This project aims to analyze single nucleotide polymorphisms (SNPs) from a VCF (Variant Call Format) file to identify associations with specific traits or diseases. The analysis involves reading the VCF file, performing a basic association test using a phenotype file, and visualizing significant SNPs. This project is essential for understanding the genetic basis of diseases and can contribute to personalized medicine approaches.
@@ -27,58 +48,32 @@ To set up this project locally, follow these steps:
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/Mehdi-Kn/genetic-variation-analysis.git
+   git clone https://github.com/Mehdi-Kn/Genetic-Variation-Analysis.git
    ```
 
 2. **Navigate to the project directory:**
 
    ```bash
-   cd genetic-variation-analysis
+   cd Genetic-Variation-Analysis
    ```
 
-3. **Install the required R packages:**
-
-   You can install the required packages by running the following R commands:
-
-   ```r
-   install.packages(c("VariantAnnotation", "GenomicRanges", "ggplot2", "dplyr"))
-   ```
+3. The base R example above is self-contained. The original [src/CODE.R](src/CODE.R) uses additional packages and external inputs.
 
 ## Data Preparation
 
-1. **VCF File:**
-   - Place your VCF file containing SNP data in the `data/` directory.
-   - Example filename: `example_data.vcf`
-
-2. **Phenotype Data:**
-   - Prepare a CSV file containing phenotype data. Ensure that the sample IDs in the phenotype file match those in the VCF file.
-   - Place this file in the `data/` directory.
-   - Example filename: `phenotype_data.csv`
-   - The CSV should have at least two columns: `sample_id` and `phenotype`.
+The bundled data consist of published group summaries. Individual VCF and phenotype files are not distributed with this repository.
 
 ## Usage
 
-1. **Run the analysis:**
-
-   Open the R script `src/main.R` and execute it. This script will:
-
-   - Load the VCF file and phenotype data.
-   - Perform a Chi-squared test to find associations between SNPs and phenotypes.
-   - Apply a Bonferroni correction to p-values.
-   - Plot significant SNPs.
-
-2. **View results:**
-   - The significant SNPs will be plotted and saved in the `results/` directory.
-   - Example output: `results/significant_snps_plot.png`
+Use the two commands above to recreate the worked example. The original script is a separate template whose association analysis has not been run here.
 
 ## Example Files
 
-- **Example VCF File:** A small example VCF file is included in the `data/` directory for testing purposes.
-- **Example Phenotype File:** A corresponding example phenotype CSV file is also included.
+See [data/example](data/example) for the input and its source record.
 
 ## Results
 
-- The results will include a plot of the significant SNPs after correction, highlighting the genetic variants most strongly associated with the phenotype.
+The result table describes groups of seedlings. No individual-level association tests were performed.
 
 ## Contributing
 
