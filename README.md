@@ -1,37 +1,15 @@
 # Genetic Variation Analysis Using VCF and FASTA
 
-## Breast cancer genetics · Do discovery signals replicate?
+## Worked examples
 
-Among four selected variants, two had a stage II 95% interval entirely above an odds ratio of one. For rs4784227, the per-allele odds ratio was 1.19 in discovery and 1.30 in replication.
+| Example | Starting data | Results |
+|---|---|---|
+| [Breast cancer genetics](examples/breast-cancer-genetics/README.md) | Published odds ratios for four variants | [Figure guide](examples/breast-cancer-genetics/results/README.md) · [Tables](examples/breast-cancer-genetics/results/tables/) |
+| [Aleppo pine diversity](examples/aleppo-pine/README.md) | Published summaries for 181 seedlings | [Plot](examples/aleppo-pine/results/figures/heterozygosity.png) · [Table](examples/aleppo-pine/results/tables/heterozygosity.tsv) |
 
-[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+[Browse both examples](examples/) · [Medical genomics course](https://mehdi-kn.github.io/genomicslab/website/medical.html)
 
-![Which signals persist in independent data?](medical/results/figures/forest.png)
-
----
-
-## Additional teaching material
-
-## What changes when larger groups receive more weight?
-
-This example uses published summary measurements for 181 Aleppo pine seedlings in 20 post-fire groups. Each point represents a group. Observed heterozygosity (Ho) measures how frequently different alleles were observed together. Expected heterozygosity (He) is derived from allele frequencies.
-
-![What changes when larger groups receive more weight?](results/figures/heterozygosity.png)
-
-**Read the figure.** Thirteen groups have Ho above He. The equal-group averages are 0.4330 and 0.4093. Weighting the displayed group estimates by sample size gives 0.433630 and 0.410906. Neither average reconstructs the pooled estimator from individual genotypes. A departure from equality does not establish selection.
-
-**Try it.** Find group 28 and compare its size with group 20. Which gets more weight under each rule? Why is 42b kept separate from 42?
-
-Run the example with base R 4.5 from the repository root. No network access is required.
-
-```bash
-Rscript --vanilla src/example.R
-Rscript --vanilla tests/example.R
-```
-
-[Example data](data/example/) · [Result table](results/tables/heterozygosity.tsv) · [Code](src/example.R) · [Checks](tests/example.R)
-
-The automated checks cover this example only. The original workflow below has separate dependencies and has not been run end to end.
+The automated checks cover both examples. The original workflow below has separate requirements and has not been validated end to end here.
 
 ## Project Overview
 
@@ -77,11 +55,11 @@ The bundled data consist of published group summaries. Individual VCF and phenot
 
 ## Usage
 
-Use the two commands above to recreate the worked example. The original script is a separate template whose association analysis has not been run here.
+See the [pine study](examples/aleppo-pine/README.md) for the base R commands. The original script is a separate template whose association analysis has not been run here.
 
 ## Example Files
 
-See [data/example](data/example) for the input and its source record.
+See [pine study data](examples/aleppo-pine/data/) for the input and its source record.
 
 ## Results
 
