@@ -1,5 +1,17 @@
 # Genetic Variation Analysis Using VCF and FASTA
 
+## Breast cancer genetics · Do discovery signals replicate?
+
+Among four selected variants, two had a stage II 95% interval entirely above an odds ratio of one. For rs4784227, the per-allele odds ratio was 1.19 in discovery and 1.30 in replication.
+
+[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+
+![Which signals persist in independent data?](medical/results/figures/forest.png)
+
+---
+
+## Additional teaching material
+
 ## What changes when larger groups receive more weight?
 
 This example uses published summary measurements for 181 Aleppo pine seedlings in 20 post-fire groups. Each point represents a group. Observed heterozygosity (Ho) measures how frequently different alleles were observed together. Expected heterozygosity (He) is derived from allele frequencies.
