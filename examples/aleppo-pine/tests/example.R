@@ -1,5 +1,5 @@
 source("src/example.R")
-d <- read.delim("data/example/input.tsv")
+d <- read.delim("data/input.tsv")
 x <- calculate(d)
 stopifnot(file.size("results/figures/heterozygosity.png") > 5000)
 g <- d[d$group!="Total",]
